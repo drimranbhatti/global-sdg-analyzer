@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --timeout 60 --retries 4 requests numpy pandas scipy
+      - run: python -m pip install --timeout 60 --retries 4 requests numpy pandas scipy matplotlib
       - name: Fetch and analyze each country
         shell: bash
         run: |
@@ -31,6 +31,7 @@ jobs:
             [[ "$country" =~ ^[A-Z]{3}$ ]] || exit 1
             python fetch.py "$country"
             python analyze.py "$country" > "results/${country}_analysis.txt"
+            python charts.py "$country"
           done
       - uses: peter-evans/create-pull-request@v7
         with:
@@ -40,4 +41,5 @@ jobs:
           body: Review the World Bank observations and derived results before merging.
           add-paths: |
             data/*.csv
+            charts/*.png
             results/*_analysis.txt
