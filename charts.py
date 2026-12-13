@@ -51,3 +51,23 @@ if len(g) == 2:
     ax.set_title(f"{C}: IMF-drawing years vs other years (avg %)\nProxy, not official programme dates; mostly not statistically significant")
     ax.legend(frameon=False); save(fig, "imf_years")
 print("charts for", C)
+
+# 5 dollar values over time (nominal vs inflation-adjusted to latest US-dollar year)
+if "real_ext_debt_usd" in df and df.real_ext_debt_usd.notna().any():
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.5))
+    for col, lab, colr in [("ext_debt_usd", "External debt", BLUE), ("imf_credit_usd", "IMF credit", ORANGE)]:
+        s = df.dropna(subset=[col]); axes[0].plot(s.year, s[col] / 1e9, color=colr, lw=2, label=lab + " (nominal)")
+        r = df.dropna(subset=["real_" + col]); axes[0].plot(r.year, r["real_" + col] / 1e9, color=colr, lw=1.5, ls="--", label=lab + " (real)")
+    axes[0].set_title("Dollar value, US$ billions"); axes[0].legend(frameon=False, fontsize=8)
+    s = df.dropna(subset=["ext_debt_service_usd"]); axes[1].plot(s.year, s.ext_debt_service_usd / 1e9, color=BLUE, lw=2, label="Debt service (nominal)")
+    r = df.dropna(subset=["real_ext_debt_service_usd"]); axes[1].plot(r.year, r.real_ext_debt_service_usd / 1e9, color=BLUE, lw=1.5, ls="--", label="Debt service (real)")
+    axes[1].set_title("Yearly debt payments, US$ billions"); axes[1].legend(frameon=False, fontsize=8)
+    fig.suptitle(f"{C}: dollar values over time (real = adjusted by US CPI to the latest US CPI year)", fontsize=10)
+    save(fig, "dollars")
+
+# 6 exchange rate
+if "lcu_per_usd" in df and df.lcu_per_usd.notna().any():
+    fig, ax = plt.subplots(figsize=(8, 4.5)); s = df.dropna(subset=["lcu_per_usd"])
+    ax.plot(s.year, s.lcu_per_usd, color=BLUE, lw=2); ax.set_yscale("log")
+    ax.set_title(f"{C}: local currency per US dollar (log scale)"); ax.set_ylabel("per US$1")
+    save(fig, "exchange_rate")

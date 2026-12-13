@@ -6,6 +6,9 @@ d=pd.read_csv(f"data/{C}_wdi_1960_2025.csv",index_col="year")
 d["ext_debt_gdp"]=d.ext_debt_usd/d.gdp_usd*100
 d["imf_gdp"]=d.imf_credit_usd/d.gdp_usd*100
 d["debt_serv_gdp"]=d.ext_debt_service_usd/d.gdp_usd*100
+base=d.us_cpi.dropna().iloc[-1] if d.us_cpi.notna().any() else None
+for c in ["ext_debt_usd","imf_credit_usd","ext_debt_service_usd","gdp_usd"]:
+    d["real_"+c]=d[c]*(base/d.us_cpi) if base else float("nan")
 d["imf_change"]=d.imf_credit_usd.diff()
 d["imf_draw"]=d.imf_change>0            # IMF credit rising = net drawing year
 d["mort_chg_pct"]=d.child_mortality_per1000.pct_change()*100

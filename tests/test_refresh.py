@@ -29,7 +29,7 @@ def response(offset=1):
 
 def test_retry_then_analyze(api, capsys):
     reply = response()
-    api.side_effect = [requests.Timeout(), reply] + [response(i) for i in range(2, 14)]
+    api.side_effect = [requests.Timeout(), reply] + [response(i) for i in range(2, 16)]
     runpy.run_path(str(ROOT / "fetch.py"))
     assert api.call_args_list[0] == api.call_args_list[1]
     for call in api.call_args_list:

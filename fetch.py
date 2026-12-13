@@ -14,20 +14,24 @@ IND={
 "SH.DYN.MORT":"child_mortality_per1000",
 "SP.DYN.LE00.IN":"life_expectancy",
 "NE.CON.PRVT.PC.KD.ZG":"priv_cons_pc_growth",
+"PA.NUS.FCRF":"lcu_per_usd",
+"USA:FP.CPI.TOTL":"us_cpi",
 }
 frames={}
 for code,name in IND.items():
+    ctry=C
+    if ':' in code: ctry,code=code.split(':')
     for attempt in range(4):
         try:
             r = requests.get(
-                f"https://api.worldbank.org/v2/country/{C}/indicator/{code}",
+                f"https://api.worldbank.org/v2/country/{ctry}/indicator/{code}",
                 params={"format": "json", "per_page": 100, "date": "1960:2025"},
                 timeout=90,
             )
             r.raise_for_status()
             j = r.json()
             if not isinstance(j, list) or len(j) != 2 or not isinstance(j[1], list):
-                raise ValueError(f"Invalid World Bank response for {C} {code}")
+                raise ValueError(f"Invalid World Bank response for {ctry} {code}")
             rows = j[1]
             break
         except (requests.RequestException, ValueError) as error:
