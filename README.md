@@ -12,6 +12,40 @@ python fetch.py PAK      # downloads World Bank indicators 1960-2025 -> data/PAK
 python analyze.py PAK    # decade table, IMF-drawing-year tests, correlations -> data/PAK_enriched.csv
 ```
 
+## Build the global panel
+
+From the repository root, run the following commands with Python 3.
+
+```bash
+python -m pip install requests PyYAML
+python build_panel.py
+```
+
+[sdgs.yaml](sdgs.yaml) lists World Bank codes, names, units and source links
+for SDGs 1, 2, 3, 4, 8, 10 and 16. The separate `finance` group covers debt,
+IMF credit and related economic indicators. These are selected measures for
+each goal. National poverty thresholds vary across countries.
+
+The builder uses the [World Bank country list](https://api.worldbank.org/v2/country?format=json&per_page=500)
+to exclude regional, income and other aggregates. It requests all available
+years from World Development Indicators (source 2) in bulk by indicator.
+No API key is needed. Requests are spaced at least half a second apart,
+with a 90-second timeout and up to three retries per page with backoff.
+A failed download leaves the previous files in place.
+
+- `data/panel_long.csv` contains `country,year,sdg,indicator,value`. Country
+  is the World Bank three-letter economy code. Indicator is the code in the
+  catalog. Values retain their source units. Missing observations are omitted
+  and reported zeros are retained.
+- `data/coverage.csv` contains `country,indicator,observations`. Each count
+  is the number of reported values across years, including a zero count
+  when the economy has no data for that indicator.
+
+The country scripts use their own files and can run independently.
+To run the full test suite offline after installing dependencies, use
+`python -m pip install pytest requests PyYAML pandas scipy` followed by
+`python -m pytest -q`. The tests mock World Bank responses.
+
 ## Data sources (free, no API key)
 - World Bank Indicators API v2: https://api.worldbank.org/v2/ (poverty, growth, inflation, debt, IMF credit, mortality, life expectancy)
 - World Bank Poverty and Inequality Platform (PIP): https://pip.worldbank.org/api (survey-based poverty estimates; planned)

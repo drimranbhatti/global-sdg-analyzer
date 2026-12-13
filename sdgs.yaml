@@ -1,0 +1,72 @@
+"1":
+  SI.POV.DDAY:
+    name: International poverty
+    unit: "% of population"
+    source: https://data.worldbank.org/indicator/SI.POV.DDAY
+  SI.POV.NAHC:
+    name: National poverty
+    unit: "% of population"
+    source: https://data.worldbank.org/indicator/SI.POV.NAHC
+"2":
+  SN.ITK.DEFC.ZS:
+    name: Undernourishment
+    unit: "% of population"
+    source: https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS
+"3":
+  SH.DYN.MORT:
+    name: Under-five mortality
+    unit: "deaths per 1,000 live births"
+    source: https://data.worldbank.org/indicator/SH.DYN.MORT
+  SP.DYN.LE00.IN:
+    name: Life expectancy at birth
+    unit: "years"
+    source: https://data.worldbank.org/indicator/SP.DYN.LE00.IN
+"4":
+  SE.PRM.CMPT.ZS:
+    name: Primary completion
+    unit: "% of relevant age group"
+    source: https://data.worldbank.org/indicator/SE.PRM.CMPT.ZS
+"8":
+  SL.UEM.TOTL.ZS:
+    name: Unemployment
+    unit: "% of labor force"
+    source: https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS
+  NY.GDP.PCAP.KD.ZG:
+    name: Real GDP per capita growth
+    unit: "annual %"
+    source: https://data.worldbank.org/indicator/NY.GDP.PCAP.KD.ZG
+"10":
+  SI.POV.GINI:
+    name: Gini index
+    unit: "index (0–100)"
+    source: https://data.worldbank.org/indicator/SI.POV.GINI
+"16":
+  VC.IHR.PSRC.P5:
+    name: Intentional homicides
+    unit: "per 100,000 people"
+    source: https://data.worldbank.org/indicator/VC.IHR.PSRC.P5
+"finance":
+  DT.DOD.DECT.CD:
+    name: External debt stocks
+    unit: "current US$"
+    source: https://data.worldbank.org/indicator/DT.DOD.DECT.CD
+  DT.DOD.DIMF.CD:
+    name: Use of IMF credit
+    unit: "current US$"
+    source: https://data.worldbank.org/indicator/DT.DOD.DIMF.CD
+  DT.TDS.DECT.CD:
+    name: Total external debt service
+    unit: "current US$"
+    source: https://data.worldbank.org/indicator/DT.TDS.DECT.CD
+  NY.GDP.MKTP.CD:
+    name: GDP
+    unit: "current US$"
+    source: https://data.worldbank.org/indicator/NY.GDP.MKTP.CD
+  PA.NUS.FCRF:
+    name: Official exchange rate
+    unit: "local currency units per US$"
+    source: https://data.worldbank.org/indicator/PA.NUS.FCRF
+  FP.CPI.TOTL.ZG:
+    name: Consumer price inflation
+    unit: "annual %"
+    source: https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG
