@@ -1,6 +1,7 @@
 """Build the global panel from the public World Bank Indicators API."""
 
 import csv
+from datetime import date
 import time
 from collections import Counter
 from pathlib import Path
@@ -19,6 +20,7 @@ def fetch_page(session, url, page):
         params["per_page"] = 500
     else:
         params["source"] = 2  # World Development Indicators, full history
+        params["date"] = f"1960:{date.today().year}"
     if page > 1:
         params["page"] = page
 

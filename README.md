@@ -28,7 +28,7 @@ each goal. National poverty thresholds vary across countries.
 
 The builder uses the [World Bank country list](https://api.worldbank.org/v2/country?format=json&per_page=500)
 to exclude regional, income and other aggregates. It requests all available
-years from World Development Indicators (source 2) in bulk by indicator.
+years since 1960 from World Development Indicators (source 2) in bulk by indicator.
 No API key is needed. Requests are spaced at least half a second apart,
 with a 90-second timeout and up to three retries per page with backoff.
 A failed download leaves the previous files in place.

@@ -54,6 +54,7 @@ def test_bulk_panel_and_coverage(session, tmp_path):
     assert all(call.kwargs["timeout"] > 0 for call in calls)
     assert calls[4].args[0].endswith("/all/indicator/A")
     assert calls[4].kwargs["params"]["source"] == 2
+    assert calls[4].kwargs["params"]["date"].startswith("1960:")
     assert calls[4].kwargs["params"]["page"] == 2
     assert panel.time.sleep.call_count == len(calls)
 
