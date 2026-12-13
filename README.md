@@ -1,7 +1,8 @@
-# SDG Poverty Analyzer
+# Global SDG Analyzer
 
-Country-level analysis of poverty drivers (UN SDG 1, No Poverty) using only free public data.
-First country: **Pakistan (PAK)**. Works for any country code, e.g. `BGD`, `IND`, `NGA`.
+Cross-country analysis of the UN Sustainable Development Goals using only free public data (World Bank, UN, UNDP/OPHI).
+Started with SDG 1 (No Poverty) for **Pakistan (PAK)**; works for any country code, e.g. `BGD`, `IND`, `NGA`.
+Roadmap: all 17 goals and all countries, with a global panel dataset, charts and a weekly refresh (see AGENTS.md).
 
 ## Run it
 
