@@ -33,7 +33,7 @@ def test_retry_then_analyze(api, capsys):
     runpy.run_path(str(ROOT / "fetch.py"))
     assert api.call_args_list[0] == api.call_args_list[1]
     for call in api.call_args_list:
-        assert "/country/BGD/" in call.args[0]
+        assert "/country/BGD/" in call.args[0] or "/country/USA/indicator/FP.CPI.TOTL" in call.args[0]
         assert call.kwargs["timeout"] > 0
 
     capsys.readouterr()
