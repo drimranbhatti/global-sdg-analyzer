@@ -1,0 +1,43 @@
+name: Refresh World Bank data
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: weekly-data-refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --timeout 60 --retries 4 requests numpy pandas scipy
+      - name: Fetch and analyze each country
+        shell: bash
+        run: |
+          for country in $(cat countries.txt); do
+            [[ "$country" =~ ^[A-Z]{3}$ ]] || exit 1
+            python fetch.py "$country"
+            python analyze.py "$country" > "results/${country}_analysis.txt"
+          done
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/weekly-data-refresh
+          commit-message: Refresh World Bank data and analyses
+          title: Refresh World Bank data and analyses
+          body: Review the World Bank observations and derived results before merging.
+          add-paths: |
+            data/*.csv
+            results/*_analysis.txt
