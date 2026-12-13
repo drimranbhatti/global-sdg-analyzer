@@ -38,7 +38,8 @@ for c in ["gdp_pc_growth","inflation","priv_cons_pc_growth"]:
 x=y.loc[1971:2024]
 for c in ["gdp_pc_growth_next","inflation_next","priv_cons_pc_growth_next"]:
     a=x.loc[x.imf_draw,c].dropna(); b=x.loc[~x.imf_draw,c].dropna()
-    print(f"{c:28s} after-draw {a.mean():6.2f} (n={len(a)})  after-other {b.mean():6.2f} (n={len(b)})  p={stats.mannwhitneyu(a,b).pvalue:.3f}")
+    p=stats.mannwhitneyu(a,b).pvalue if len(a)>3 and len(b)>3 else float("nan")
+    print(f"{c:28s} after-draw {a.mean():6.2f} (n={len(a)})  after-other {b.mean():6.2f} (n={len(b)})  p={p:.3f}" + ("" if p==p else "  (sample too small)"))
 
 print("\n=== D. POVERTY OBSERVATIONS (sparse) with IMF credit/GDP, inflation ===")
 print(d.loc[d.poverty_national_pct.notna()|d.poverty_intl_line_pct.notna(),
