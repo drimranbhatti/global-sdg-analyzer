@@ -1,0 +1,49 @@
+=== A. BY DECADE ===
+        gdp_pc_growth  inflation  ...  debt_serv_gdp  imf_gdp
+decade                            ...                        
+1960s           -0.19       9.29  ...            NaN      NaN
+1970s           -1.44      38.84  ...           1.81     1.16
+1980s           -0.59      48.27  ...           5.06    10.11
+1990s            1.75      26.86  ...           6.37     9.45
+2000s            2.65      21.25  ...           3.70     4.62
+2010s            4.36      11.97  ...           5.27     2.47
+2020s            2.08      21.05  ...           4.14     4.51
+
+[7 rows x 7 columns]
+
+=== B. IMF NET-DRAWING YEARS vs OTHER YEARS (1971-2025) ===
+                metric  n_draw  mean_draw  n_other  mean_other  MWU_p
+0        gdp_pc_growth      29       1.75       26        0.86   0.25
+1            inflation      29      26.65       26       31.63   0.08
+2  priv_cons_pc_growth      14       3.82        4        6.38   0.51
+3         mort_chg_pct      28      -3.64       26       -2.62   0.00
+4            life_gain      28       0.33       26        0.33   0.37
+draw years: 29 of 55
+
+=== C. NEXT-YEAR EFFECT: IMF drawing in year t -> outcomes in t+1 ===
+gdp_pc_growth_next           after-draw   3.15 (n=28)  after-other  -0.68 (n=26)  p=0.000
+inflation_next               after-draw  23.15 (n=28)  after-other  36.05 (n=26)  p=0.102
+priv_cons_pc_growth_next     after-draw   5.79 (n=13)  after-other   0.75 (n=5)  p=0.117
+
+=== D. POVERTY OBSERVATIONS (sparse) with IMF credit/GDP, inflation ===
+      poverty_national_pct  ...  debt_serv_gdp
+year                        ...               
+1987                   NaN  ...           8.18
+1988                   NaN  ...          10.50
+1991                 51.70  ...           4.56
+1998                 39.50  ...           7.78
+2005                 31.90  ...           3.28
+2012                 24.20  ...           2.32
+2016                 23.40  ...           8.21
+
+[7 rows x 7 columns]
+
+=== E. CORRELATIONS (Spearman, 1971-2024) ===
+               gdp_pc_growth  inflation  child_mortality_per1000
+imf_gdp                 0.10       0.21                    -0.07
+ext_debt_gdp            0.08      -0.04                    -0.37
+debt_serv_gdp          -0.02       0.09                    -0.25
+inflation              -0.39       1.00                     0.43
+
+Diffs (changes), IMF credit/GDP change vs gdp growth same year / next year:
+same-year rho=-0.13 p=0.350 | next-year rho=0.04 p=0.786

@@ -26,18 +26,18 @@ inflation_next               after-draw   7.03 (n=19)  after-other   6.08 (n=20)
 priv_cons_pc_growth_next     after-draw   1.28 (n=30)  after-other   1.15 (n=24)  p=0.695
 
 === D. POVERTY OBSERVATIONS (sparse) with IMF credit/GDP, inflation ===
-      poverty_national_pct  poverty_intl_line_pct  ...  gdp_pc_growth  debt_serv_gdp
-year                                               ...                              
-1983                   NaN                  47.10  ...           1.13           1.21
-1985                   NaN                  41.40  ...           0.83           1.47
-1988                   NaN                  51.10  ...           0.26           1.87
-1991                   NaN                  51.20  ...           1.53           1.93
-1995                   NaN                  43.40  ...           3.19           1.98
-2000                   NaN                  41.40  ...           3.39           1.45
-2005                   NaN                  32.30  ...           5.20           1.17
-2010                   NaN                  25.10  ...           4.65           0.96
-2016                   NaN                  19.50  ...           6.16           0.70
-2022                 18.70                   5.90  ...           6.01           1.48
+      poverty_national_pct  ...  debt_serv_gdp
+year                        ...               
+1983                   NaN  ...           1.21
+1985                   NaN  ...           1.47
+1988                   NaN  ...           1.87
+1991                   NaN  ...           1.93
+1995                   NaN  ...           1.98
+2000                   NaN  ...           1.45
+2005                   NaN  ...           1.17
+2010                   NaN  ...           0.96
+2016                   NaN  ...           0.70
+2022                 18.70  ...           1.48
 
 [10 rows x 7 columns]
 
